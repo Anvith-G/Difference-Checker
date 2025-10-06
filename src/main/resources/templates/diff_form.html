@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <title>Compare</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+          Arial, sans-serif;
+        margin: 0;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      h1 {
+        margin: 0 0 16px;
+        font-size: 20px;
+      }
+      .panel {
+        border: 1px solid #ddd;
+        padding: 12px;
+        margin-bottom: 16px;
+        border-radius: 6px;
+      }
+      textarea {
+        width: 100%;
+        height: 220px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+          "Liberation Mono", monospace;
+        font-size: 13px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+      }
+      button {
+        background: #2d6cdf;
+        color: white;
+        border: 0;
+        padding: 8px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      input[type="file"] {
+        width: 100%;
+      }
+      label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-right: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container"><h1>Compare</h1></div>
+    <div class="panel">
+  <form th:action="@{/diff/text}" method="post">
+    <div class="row">
+      <div>
+        <h3>Left</h3>
+        <textarea name="leftText" placeholder="Paste left text here"></textarea>
+      </div>
+      <div>
+        <h3>Right</h3>
+        <textarea name="rightText" placeholder="Paste right text here"></textarea>
+      </div>
+    </div>
+    <p>
+      <label>Context:
+        <select name="context">
+          <option value="0">0</option>
+          <option value="3" selected>3</option>
+          <option value="5">5</option>
+          <option value="10">10</option>
+        </select>
+      </label>
+      <label><input type="checkbox" name="ignoreWhitespace"> Ignore whitespace</label>
+      <label><input type="checkbox" name="caseSensitive" checked> Case sensitive</label>
+    </p>
+    <div class="actions">
+      <button type="submit">Compare Text</button>
+    </div>
+  </form>
+</div>
+
+<div class="panel">
+  <form th:action="@{/diff/upload}" method="post" enctype="multipart/form-data">
+    <div class="row">
+      <div>
+        <h3>Left file</h3>
+        <input type="file" name="leftFile" required>
+      </div>
+      <div>
+        <h3>Right file</h3>
+        <input type="file" name="rightFile" required>
+      </div>
+    </div>
+    <p>
+      <label>Context:
+        <select name="context">
+          <option value="0">0</option>
+          <option value="3" selected>3</option>
+          <option value="5">5</option>
+          <option value="10">10</option>
+        </select>
+      </label>
+      <label><input type="checkbox" name="ignoreWhitespace"> Ignore whitespace</label>
+      <label><input type="checkbox" name="caseSensitive" checked> Case sensitive</label>
+    </p>
+    <div class="actions">
+      <button type="submit">Compare Files</button>
+    </div>
+  </form>
+</div>
+    
+  </body>
+</html>
