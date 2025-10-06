@@ -162,7 +162,12 @@ input[type="file"]::file-selector-button:hover {
 
 				</tr>
 			</thead>
-			
+			<tbody>
+				<tr th:each="r : ${rows}" th:class="${r.cssClass()}">
+					<td class="code" th:utext="${r.leftHtml()}"></td>
+					<td class="code" th:utext="${r.rightHtml()}"></td>
+				</tr>
+			</tbody>
 		</table>
 	</section>
 	<script>
